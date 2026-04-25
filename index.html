@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My AI Chatbot — Ollama</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <div id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="logo-text">Ollama Chat</span>
+    </div>
+
+    <button class="new-btn" onclick="newChat()">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="6.5" y1="1" x2="6.5" y2="12"/>
+        <line x1="1" y1="6.5" x2="12" y2="6.5"/>
+      </svg>
+      New chat
+    </button>
+
+    <div class="section-label">Recent</div>
+    <div id="history"></div>
+
+    <div class="model-pill">
+      <div class="pulse"></div>
+      <span id="model-label">tinyllama</span>
+    </div>
+  </div>
+
+  <!-- ── Main ── -->
+  <div id="main">
+
+    <div id="topbar">
+      <h1 id="topbar-title">TinyLlama — Local AI</h1>
+      <span class="status-badge">● Ollama running</span>
+    </div>
+
+    <div id="messages">
+      <div id="welcome">
+        <div class="welcome-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5DCAA5" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h2>Hello! I'm TinyLlama</h2>
+        <p>Your local AI assistant built by Abdessamad Bouabbadi. Everything runs on your machine — fast, private, no internet required.</p>
+        <div class="chips">
+          <button class="chip" onclick="quickSend('Explain quantum computing in simple terms')">Explain quantum computing</button>
+          <button class="chip" onclick="quickSend('Write a Python script that reads a CSV file')">Write Python code</button>
+          <button class="chip" onclick="quickSend('What is a REST API and how does it work?')">What is a REST API?</button>
+          <button class="chip" onclick="quickSend('Translate: Hello, how are you? to Arabic')">Translate to Arabic</button>
+          <button class="chip" onclick="quickSend('Write a short story about a robot learning to dream')">Creative writing</button>
+          <button class="chip" onclick="quickSend('What are the best practices for writing clean code?')">Clean code tips</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="input-area">
+      <div id="input-wrap">
+        <div id="input-box">
+          <textarea id="prompt" placeholder="Message TinyLlama..." rows="1"></textarea>
+          <button id="send" onclick="sendMsg()" disabled>
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+              <path d="M1 14L14 7.5L1 1V6L10 7.5L1 9V14Z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+        <div class="hint">Powered by Ollama · Built by Abdessamad Bouabbadi · Your data never leaves your computer</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
