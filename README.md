@@ -1,110 +1,69 @@
-# 🤖 Local AI Chatbot — Powered by Ollama
+# Local AI Chatbot — Ollama
 
-A ChatGPT-like chatbot that runs **100% locally** on your machine. No cloud, no API keys, no data leaving your computer.
+A browser-based chat interface for a locally running language model. Built with vanilla HTML, CSS and JavaScript, it sends conversation messages to the Ollama chat API and renders streamed responses.
 
-Built by **Abdessamad Bouabbadi** — software developer and student at [1337 School](https://1337.ma) in Khouribga, Morocco.
+## Features
 
----
+- Streaming AI responses through Ollama's local chat endpoint.
+- Dark, responsive chat interface.
+- Multi-turn conversation context during the current session.
+- New chat action and in-session sidebar previews.
+- Model configuration in JavaScript.
 
-## ✨ Features
+## Technology
 
-- 💬 Real-time streaming responses (like ChatGPT)
-- 🌙 Clean dark UI
-- 🗂️ Chat history in the sidebar
-- 📱 Mobile responsive
-- 🔒 100% private — runs locally
-- 🌍 Supports multiple languages including Arabic
+| Layer | Technology |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript |
+| Model runtime | Ollama |
+| Default model | TinyLlama |
+| API | Local HTTP chat endpoint |
+| Development server | Python HTTP server or another static server |
 
----
-
-## 🛠️ Tech Stack
-
-| Layer     | Technology          |
-|-----------|---------------------|
-| Frontend  | HTML, CSS, JavaScript (vanilla) |
-| AI Model  | TinyLlama via [Ollama](https://ollama.com) |
-| Server    | Python HTTP server (or any static server) |
-
----
-
-## 🚀 Getting Started
+## Getting started
 
 ### 1. Install Ollama
 
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-```
-
-### 2. Pull the AI model
+Install [Ollama](https://ollama.com/) for your operating system and ensure its local service is running.
 
 ```bash
 ollama pull tinyllama
 ```
 
-### 3. Enable CORS
+### 2. Clone and serve the frontend
 
 ```bash
-sudo mkdir -p /etc/systemd/system/ollama.service.d
-
-sudo tee /etc/systemd/system/ollama.service.d/override.conf << 'EOF'
-[Service]
-Environment="OLLAMA_ORIGINS=*"
-EOF
-
-sudo systemctl daemon-reload
-sudo systemctl restart ollama
+git clone https://github.com/abouabba/MY_CHAT_BOT.git
+cd MY_CHAT_BOT
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-### 4. Run the chatbot
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080) in your browser.
 
-```bash
-cd chatbot
-python3 -m http.server 8080
-```
+If Ollama rejects the browser request because of CORS, configure its allowed origins for this specific local frontend origin (`http://127.0.0.1:8080`). Avoid allowing every origin or exposing the Ollama service publicly.
 
-Then open your browser at:
-```
-http://localhost:8080
-```
+### 3. Configure the model
 
----
-
-## 📁 Project Structure
-
-```
-chatbot/
-├── index.html   # App structure (HTML)
-├── style.css    # All styling (CSS)
-├── app.js       # All logic (JavaScript)
-└── README.md    # This file
-```
-
----
-
-## ⚙️ Configuration
-
-To change the AI model, edit this line in `app.js`:
+The default settings in [app.js](app.js) are:
 
 ```js
-const MODEL = 'tinyllama'; // change to 'mistral', 'llama3', 'phi3', etc.
+const OLLAMA_URL = 'http://127.0.0.1:11434/api/chat';
+const MODEL = 'tinyllama';
 ```
 
-Then pull the new model first:
-```bash
-ollama pull mistral
-```
+Use a model you have installed locally if you change the model name.
 
----
+## Project structure
 
-## 👤 Author
+- [index.html](index.html) — application layout.
+- [style.css](style.css) — interface styling.
+- [app.js](app.js) — conversation management, interactions and API streaming.
+- [ollama_chatbot_ui.html](ollama_chatbot_ui.html) — additional HTML interface.
 
-**Abdessamad Bouabbadi**
-- 🎓 Student at 1337 School — Khouribga, Morocco (42 Network)
-- 💻 Software Developer
-- 📍 Ouedzem, Morocco
+## Scope and privacy
 
----
+The default chat endpoint is on the local machine and does not require a cloud model API key. Conversation state is managed in the browser for the current session. This is a learning project, not a production service: review model behavior, network configuration and any external assets before using sensitive information.
 
-## 📄 License
+## Author
 
-MIT — free to use, modify, and share.
+[Abdessamad Bouabbadi](https://github.com/abouabba) — 1337 / 42 Network.
